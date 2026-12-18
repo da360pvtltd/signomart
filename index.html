@@ -126,7 +126,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .ticks svg{width:18px;height:18px;flex:none;color:var(--brand)}
 .prefer-talk{margin-top:var(--s4);text-align:center;font-size:14px;color:#9A9A9A}
 .prefer-talk a{color:#fff;font-weight:600}
-.led-frame{margin-top:clamp(56px,7vw,96px);border:1px solid var(--line-dark);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;background:#000;aspect-ratio:21/6;will-change:transform}
+.led-frame{margin-top:clamp(56px,7vw,96px);width:100vw;height:min(343px,calc((100vw - 40px)*6/21));margin-left:calc(50% - 50vw);border:1px solid var(--line-dark);border-left:0;border-right:0;border-bottom:0;border-radius:0;overflow:hidden;background:#000;will-change:transform}
 .led-frame canvas{width:100%;height:100%}
 
 /* ---------- Quote form ---------- */
@@ -183,13 +183,21 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .stat:first-child{border-left:0;padding-left:0}
 .stat b{display:block;font-size:clamp(32px,3.6vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:var(--s2);font-size:14px;color:var(--muted)}
-.clients{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.clients li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:var(--s3);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:#7A7A7A;transition:color .25s,background-color .25s}
+.clients{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.clients li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:92px;padding:var(--s3);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:#7A7A7A;transition:color .25s,background-color .25s}
+.clients img{display:block;width:auto;max-width:88%;max-height:52px;object-fit:contain}
+.clients li:nth-child(1) img,.clients li:nth-child(10) img,.clients li:nth-child(18) img,.clients li:nth-child(19) img{max-width:94%;max-height:58px}
+.clients img.logo-size-small{width:auto;height:auto;max-width:78%;max-height:44px;object-fit:contain}
+.clients li:nth-child(16){grid-column:auto}
+.clients li:nth-child(17){grid-column:auto}
+.clients li:nth-child(18){grid-column:auto}
+.clients li:nth-child(19){grid-column:auto}
 .clients li:hover{color:var(--ink);background:var(--bg-alt)}
 
 /* ---------- Sticky two-column layouts ---------- */
 .why-grid,.ind-grid,.proc-grid,.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,112px);align-items:start}
 .sticky-head{position:sticky;top:112px}
+.ind-grid .sticky-head>.btn{margin-top:var(--s4)}
 
 /* ---------- Why ---------- */
 .why-list{counter-reset:w;border-top:1px solid var(--line)}
@@ -212,17 +220,17 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s5);display:flex;flex-direction:column;transition:border-color .2s,transform .3s var(--ease)}
 .card[hidden]{display:none}
 .card:hover{border-color:var(--ink);transform:translateY(-3px)}
-.card .ic{width:44px;height:44px;border-radius:var(--radius);background:var(--bg-alt);display:grid;place-items:center;margin-bottom:var(--s5);transition:background-color .2s}
-.card:hover .ic{background:var(--brand)}
-.card .ic svg{width:24px;height:24px}
+.card-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--radius) - 4px);margin-bottom:var(--s5)}
 .card p{margin-top:var(--s2);font-size:15px;color:var(--muted);flex:1}
+.card-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s3);margin-top:var(--s2);padding-left:var(--s4);list-style:disc;font-size:13px;color:var(--muted);flex:1}
 .card .meta{font-size:13px;color:var(--brand-ink);font-weight:600;margin-top:var(--s4)}
 .card .btn{margin-top:var(--s4)}
 .svc-foot{display:flex;justify-content:center;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s7);color:var(--muted);font-weight:500}
 
 /* ---------- Industries ---------- */
 .ind-list{border-top:1px solid var(--line)}
-.ind-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.ind-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.ind-row .thumb{display:block;width:48px;height:48px;object-fit:cover;border-radius:var(--radius)}
 .ind-row .t{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.01em;transition:transform .3s var(--ease)}
 .ind-row .s{display:block;font-size:14px;color:var(--muted);margin-top:var(--s1)}
 .ind-row .go{width:40px;height:40px;border:1px solid #CFCFCF;border-radius:50%;display:grid;place-items:center;transition:background-color .2s,border-color .2s,transform .3s var(--ease)}
@@ -238,7 +246,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .poster .play{position:absolute;left:var(--s4);bottom:var(--s4);display:inline-flex;align-items:center;gap:var(--s2);background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:var(--s2) var(--s3);border-radius:999px;transition:background-color .2s}
 .poster:hover .play{background:var(--brand)}
 .poster .play svg{width:12px;height:12px}
-.poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster img,.poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .work-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);padding-top:var(--s4)}
 .work-meta b{display:block;font-weight:600}
 .work-meta small{display:block;font-size:13px;color:#8A8A8A;margin-top:2px}
@@ -297,6 +305,8 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .icon-btn:hover{border-color:var(--ink)}
 .icon-btn svg{width:18px;height:18px}
 .rev-empty{display:flex;justify-content:space-between;align-items:center;gap:var(--s5);flex-wrap:wrap;padding:var(--s6) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rev-rating{display:grid;gap:var(--s1)}
+.rev-rating .stars{font-size:20px;color:var(--ink);letter-spacing:2px}
 .rev-empty p{font-size:18px;font-weight:500}
 .rev-empty[hidden]{display:none}
 
@@ -332,9 +342,12 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .site-footer a:hover{color:var(--brand)}
 
 /* ---------- Floating + sticky ---------- */
-.wa-float{position:fixed;right:var(--s5);bottom:var(--s5);z-index:70;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;transition:transform .3s var(--ease),opacity .3s;opacity:0;transform:translateY(12px);pointer-events:none}
-.wa-float.show{opacity:1;transform:none;pointer-events:auto}
-.wa-float svg{width:28px;height:28px}
+.wa-float,.call-float,.backtop-float{position:fixed;z-index:70;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--ease),opacity .3s;opacity:0;transform:translateY(12px);pointer-events:none}
+.wa-float.show,.call-float.show,.backtop-float.show{opacity:1;transform:none;pointer-events:auto}
+.wa-float{left:var(--s5);bottom:var(--s5);background:#25D366;color:#fff}
+.call-float{left:var(--s5);bottom:calc(var(--s5) + 68px);background:var(--brand);color:var(--ink)}
+.backtop-float{right:var(--s5);bottom:var(--s5);background:var(--ink);color:#fff;text-decoration:none}
+.wa-float svg,.call-float svg,.backtop-float svg{width:26px;height:26px}
 .mobile-bar{display:none}
 .toast{position:fixed;left:50%;bottom:var(--s8);transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:var(--s3) var(--s4);border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:95;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -352,6 +365,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
   .nav{display:none}
   .header-cta{margin-left:auto}
   .clients{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .clients li:nth-child(16),.clients li:nth-child(17),.clients li:nth-child(18),.clients li:nth-child(19){grid-column:auto}
 }
 @media (max-width:960px){
   .hero-grid,.why-grid,.ind-grid,.proc-grid,.faq-grid,.closing-grid{grid-template-columns:minmax(0,1fr)}
@@ -361,7 +375,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
   .stat:nth-child(3){border-left:0;padding-left:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .rev-track{grid-auto-columns:calc((100% - var(--s5))/2)}
-  .led-frame{aspect-ratio:16/6}
+  .led-frame{height:calc((100vw - 40px)*6/16)}
 }
 @media (max-width:640px){
   body{font-size:15px}
@@ -374,14 +388,15 @@ h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
   .actions .btn{flex:1 1 100%}
   .f-grid{grid-template-columns:minmax(0,1fr)}
   .cards,.work-grid{grid-template-columns:minmax(0,1fr)}
+  .card-items{grid-template-columns:1fr}
   .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
   .clients li{min-height:64px}
   .stat{padding:var(--s5) var(--s3)}
   .stat:nth-child(odd){padding-left:0;border-left:0}
   .contact{grid-template-columns:minmax(0,1fr)}
   .rev-track{grid-auto-columns:88%}
-  .led-frame{aspect-ratio:4/2}
-  .wa-float{display:none}
+  .led-frame{height:calc((100vw - 40px)/2)}
+  .wa-float,.call-float,.backtop-float{display:none}
   .site-footer{padding-bottom:110px}
   .f-legal{margin-left:0}
   .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:var(--s2);position:fixed;inset:auto 0 0 0;z-index:70;padding:var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom));background:var(--dark);border-top:1px solid var(--line-dark)}
@@ -475,11 +490,11 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .ty-ref dd{font-size:18px;font-weight:700}
 .ty-steps{margin-top:var(--s7);max-width:720px}
 body.thanks main,body.thanks .utility,body.thanks .mobile-bar,body.thanks .nav{display:none}
-body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,body.thanks .wa-float{display:none}
+body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,body.thanks .wa-float,body.thanks .call-float,body.thanks .backtop-float{display:none}
 
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Signomart","image":"https://www.signomart.com/logo-new-white.png","url":"https://www.signomart.com/","telephone":"+91-9980734567","email":"displays@arhamworld.in","address":{"@type":"PostalAddress","streetAddress":"1354, 33rd Main, 9th Cross Rd, 1st Phase, J. P. Nagar","addressLocality":"Bengaluru","addressRegion":"Karnataka","postalCode":"560078","addressCountry":"IN"},"areaServed":["Bengaluru","India"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"19:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"LED Video Wall in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Digital Signage in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Boardroom AV Solutions in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"3D Signage in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Railway Station Advertising in Bangalore"}}]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Signomart","image":"https://www.signomart.com/logo-new-white.png","url":"https://www.signomart.com/","telephone":"+91-9945845678","email":"hello@signomart.com","address":{"@type":"PostalAddress","streetAddress":"1354, 33rd Main, 9th Cross Rd, 1st Phase, J. P. Nagar","addressLocality":"Bengaluru","addressRegion":"Karnataka","postalCode":"560078","addressCountry":"IN"},"areaServed":["Bengaluru","India"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"19:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"LED Video Wall in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Digital Signage in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Boardroom AV Solutions in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"3D Signage in Bangalore"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Railway Station Advertising in Bangalore"}}]}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What details do I need for an accurate quote?", "acceptedAnswer": {"@type": "Answer", "text": "Share the site location and a few photos, the approximate size, whether it is indoor or outdoor, the typical viewing distance and how you plan to run content. Drawings help but are not required; our free site survey fills in the gaps."}}, {"@type": "Question", "name": "Can I order without a ready design?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our creative studio prepares a design mock-up or 3D visual for you to approve before production, and can also create the content that plays on your screens."}}, {"@type": "Question", "name": "How fast can you make and install it?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the product and size. Standard displays and signage move quickly, while large custom LED walls and AV integration take longer. You get a confirmed schedule with your quote, and rush timelines can be discussed."}}, {"@type": "Question", "name": "Do you offer a warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hardware is covered by the manufacturer warranty, and we offer maintenance support and AMC plans. The exact warranty terms for your products are listed in your quote."}}, {"@type": "Question", "name": "Do you offer bulk pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Multi-screen, multi-location and franchise rollouts get volume pricing, and every screen can be managed centrally through our CMS."}}, {"@type": "Question", "name": "How much does an LED video wall cost in Bangalore?", "acceptedAnswer": {"@type": "Answer", "text": "Price depends on pixel pitch, screen size, indoor or outdoor brightness, cabinet type, controller, mounting structure and installation. After the site survey we send an itemised quote so you can compare options like for like."}}, {"@type": "Question", "name": "What is the difference between indoor and outdoor LED displays?", "acceptedAnswer": {"@type": "Answer", "text": "Outdoor LED screens are brighter, weatherproof and usually use a larger pixel pitch for longer viewing distances. Indoor LED video walls use a finer pitch for sharp images when people stand close."}}]}</script>
 </head>
@@ -489,9 +504,9 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
 <!-- 00 · Utility bar + header -->
 <div class="utility">
   <div class="wrap">
-    <span>Free site survey in Bengaluru · Mon–Sat, 9:30 am – 7:00 pm</span>
+    <span>Five Year Free Site Survey Guarantee</span>
     <span class="u-right">
-      <a href="tel:+919980734567" class="js-call" data-placement="utility">+91 99807 34567</a>
+      <a href="tel:+919945845678" class="js-call" data-placement="utility">+91 99458 45678</a>
       <a href="#" class="js-wa" data-placement="utility">WhatsApp</a>
     </span>
   </div>
@@ -503,7 +518,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       <a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-ghost btn-sm js-call" href="tel:+919980734567" data-placement="header" aria-label="Call +91 99807 34567"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="hide-md">Call</span></a>
+      <a class="btn btn-ghost btn-sm js-call" href="tel:+919945845678" data-placement="header" aria-label="Call +91 99458 45678"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="hide-md">Call</span></a>
       <button class="btn btn-primary btn-sm js-quote" type="button" data-placement="header">Get a quote</button>
     </div>
   </div>
@@ -539,12 +554,12 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
             <div class="field"><label for="hero-name">Full name</label><input id="hero-name" name="name" autocomplete="name" placeholder="Your name"><span class="err">Please enter your name.</span></div>
             <div class="field"><label for="hero-email">Work email</label><input id="hero-email" name="email" type="email" autocomplete="email" placeholder="name@company.com"><span class="err">Enter a valid email.</span></div>
             <div class="field"><label for="hero-company">Company name</label><input id="hero-company" name="company" autocomplete="organization" placeholder="Your company"><span class="err">Please enter your company.</span></div>
-            <div class="field"><label for="hero-service">Service needed</label><select id="hero-service" name="service"><option value="" disabled selected>Select a service</option><optgroup label="LED Videowall"><option>Indoor LED Videowall</option><option>Outdoor LED Videowall</option><option>Transparent LED Videowall</option><option>Creative LED Displays</option><option>LED Standees</option><option>Videowall on Vehicles</option></optgroup><optgroup label="Digital Signage"><option>Digital Standees</option><option>Digital Menu Boards</option><option>Touch Screen Kiosk</option><option>Interactive Flat Panels</option><option>Signox Digital Signage CMS</option><option>Cloud Content Management</option></optgroup><optgroup label="AV Systems"><option>Boardroom AV Solutions</option><option>Auditorium AV</option><option>Experience Centres</option><option>Control Rooms</option><option>Professional Sound Systems</option><option>AV Consultation, Installation &amp; Commissioning</option></optgroup><optgroup label="Static Signage"><option>3D Signages</option><option>Modular Signages</option><option>Vinyl &amp; Surface Branding</option><option>Fabric Signages &amp; Displays</option><option>Promotional Displays</option><option>LED Promotional Displays</option></optgroup><optgroup label="Railway &amp; Outdoor Ads"><option>Station Advertising</option><option>Train Branding</option><option>Platform Displays</option><option>DDIS - Digital Display with Information System</option><option>Billboards</option></optgroup><optgroup label="Creative &amp; Space"><option>3D Design for Studio</option><option>360 Degree Virtual Tour</option><option>Corporate Videos</option><option>Interior Design</option><option>Architecture &amp; 3D Design</option><option>Exhibition Stall Fabrication</option></optgroup><optgroup label="Technologies"><option>Content Management System CMS</option><option>Visitor Management System</option><option>Emergency Notification System</option></optgroup><option>Not sure</option></select><span class="err">Choose a service.</span></div>
+            <div class="field"><label for="hero-service">Service needed</label><select id="hero-service" name="service"><option value="" disabled selected>Select a service</option><option>LED Videowall</option><option>Digital Signages</option><option>AV Systems</option><option>Static Signages</option><option>Technologies</option><option>Creative Studio</option><option>Space Design</option><option>Railway Advertising</option><option>Not sure</option></select><span class="err">Choose a service.</span></div>
             <div class="field full"><label for="hero-phone">Phone / WhatsApp</label><div class="phone-wrap"><span>+91</span><input id="hero-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number"></div><span class="err">Enter a valid 10-digit mobile number.</span></div>
           </div>
-          <label class="check"><input type="checkbox" name="wa_optin" checked> Send my quote on WhatsApp</label>
+          <div class="q-gap"></div>
           <p class="form-error" data-for="1" role="alert"></p>
-          <button class="btn btn-dark btn-block js-send" type="submit">Send OTP</button>
+          <button class="btn btn-dark btn-block js-send" type="submit">Get Quote</button>
           <p class="q-note">We will text a one-time code to verify this number.<br>We reply within 15 minutes in working hours.</p>
         </div>
 
@@ -571,7 +586,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
           </div>
         </div>
       </form>
-      <p class="prefer-talk">Prefer to talk? <a href="tel:+919980734567" class="js-call" data-placement="hero_form">Call +91 99807 34567</a></p>
+      <p class="prefer-talk">Prefer to talk? <a href="tel:+919945845678" class="js-call" data-placement="hero_form">Call +91 99458 45678</a></p>
     </div>
   </div>
   <div class="wrap">
@@ -585,13 +600,34 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
 <section class="trust" aria-labelledby="trust-h">
   <div class="wrap">
     <div class="stats">
-      <div class="stat" data-anim><b data-count="500" data-suffix="+">500+</b><span>Projects executed nationwide</span></div>
+      <div class="stat" data-anim><b data-count="3860">3860</b><span>Projects executed nationwide</span></div>
       <div class="stat" data-anim><b data-count="8">8</b><span>Specialised verticals</span></div>
       <div class="stat" data-anim><b data-count="98" data-suffix="%">98%</b><span>Client retention rate</span></div>
       <div class="stat" data-anim><b>24h</b><span>Quote turnaround</span></div>
     </div>
     <h2 id="trust-h" class="small-h" data-anim>Trusted by brands, banks, campuses and public bodies</h2>
-    <ul class="clients"><li>Hero MotoCorp</li><li>Canara Bank</li><li>The Akshaya Patra Foundation</li><li>IIT Hyderabad</li><li>Akshayakalpa Organic</li><li>Airports Authority of India</li><li>Apollo Hospitals</li><li>Bharat Petroleum</li><li>Carl Zeiss</li><li>Pai Vista Hotels</li><li>Brigade Group</li><li>George P. Johnson</li><li>Honda</li><li>Central Bank of India</li><li>ELCITA</li><li>IISc Bengaluru</li><li>Domino&#x27;s Pizza</li><li>Bharat Electronics</li><li>Fortis Healthcare</li><li>Indian Oil</li><li>Decathlon</li><li>C. Krishniah Chetty</li><li>Provident Housing</li><li>Health &amp; Glow</li></ul>
+    <ul class="clients">
+      <li><img src="assets/brand-logos/hero-motocorp.svg" alt="Hero MotoCorp" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/canara-bank.svg" alt="Canara Bank" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/akshaya-patra.png" alt="The Akshaya Patra Foundation" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/iit-hyderabad-official.jpg" alt="IIT Hyderabad" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/akshayakalpa.png" alt="Akshayakalpa Organic" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/airports-authority-official.png" alt="Airports Authority of India" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/apollo-hospitals.png" alt="Apollo Hospitals" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/bharat-petroleum.svg" alt="Bharat Petroleum" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/zeiss.png" alt="Carl Zeiss" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/brigade.svg" alt="Brigade Group" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/honda.svg" alt="Honda" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/central-bank.svg" alt="Central Bank of India" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/elcita.png" alt="ELCITA" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/iisc-master-seal.png" alt="IISc Bengaluru" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/dominos.svg" alt="Domino's Pizza" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/bharat-electronics.png" alt="Bharat Electronics" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/indian-oil-official.png" alt="Indian Oil" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/decathlon.svg" alt="Decathlon" loading="lazy" decoding="async"></li>
+      <li><img src="assets/brand-logos/provident-housing.png" alt="Provident Housing" loading="lazy" decoding="async"></li>
+      <li><img class="logo-size-small" src="assets/brand-logos/george-p-johnson.png" alt="George P. Johnson" loading="lazy" decoding="async"></li>
+    </ul>
   </div>
 </section>
 
@@ -600,7 +636,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
   <div class="wrap why-grid">
     <div class="sticky-head">
       <p class="kicker">Why Signomart</p>
-      <h2 id="why-h" data-anim>One partner from first sketch to long-term support.</h2>
+      <h2 id="why-h" data-anim>One partner from first thought to long-term support.</h2>
       <p class="lead" data-anim>Most display projects stall between vendors. We run hardware, software, creative and installation as one contract with one point of contact.</p>
     </div>
     <ol class="why-list">
@@ -617,291 +653,91 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">Solutions</p>
-        <h2 id="svc-h" data-anim>Displays, signage and AV, built to order in Bangalore</h2>
+        <p class="kicker">Our Solutions</p>
+        <h2 id="svc-h" data-anim>Complete Visual Communication Solutions</h2>
       </div>
-      <p class="lead" data-anim>Pick a product to request a quote for it. Every system is specified, supplied, installed and supported by our team.</p>
+      <p class="lead" data-anim>A complete range of display, signage and AV products – every category designed, supplied and supported by one team.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Solution categories">
-          <button class="tab" role="tab" type="button" aria-selected="true" data-filter="led">LED Videowall</button>
-          <button class="tab" role="tab" type="button" aria-selected="false" data-filter="digital">Digital Signage</button>
-          <button class="tab" role="tab" type="button" aria-selected="false" data-filter="av">AV Systems</button>
-          <button class="tab" role="tab" type="button" aria-selected="false" data-filter="static">Static Signage</button>
-          <button class="tab" role="tab" type="button" aria-selected="false" data-filter="rail">Railway &amp; Outdoor Ads</button>
-          <button class="tab" role="tab" type="button" aria-selected="false" data-filter="creative">Creative &amp; Space</button>
-          <button class="tab" role="tab" type="button" aria-selected="false" data-filter="tech">Technologies</button>
+      <button class="tab" role="tab" type="button" aria-selected="true" data-filter="all">All</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="led">LED Videowall</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="digital">Digital Signages</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="av">AV Systems</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="static">Static Signages</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="technologies">Technologies</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="creative">Creative Studio</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="space">Space Design</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="railway">Railway Advertising</button>
     </div>
     <div class="cards" id="cards">
-          <article class="card" data-cat="led">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="8" width="40" height="26" rx="2"/><path d="M4 21h40M17.3 8v26M30.6 8v26M18 42h12M24 34v8"/></svg></span>
-            <h3>Indoor LED Videowall</h3>
-            <p>Seamless indoor LED video wall panels for lobbies, retail floors and boardrooms in Bangalore.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Indoor LED Videowall" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="led">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="8" width="40" height="26" rx="2"/><path d="M4 21h40M17.3 8v26M30.6 8v26M18 42h12M24 34v8"/></svg></span>
-            <h3>Outdoor LED Videowall</h3>
-            <p>High-brightness, weatherproof outdoor LED display screens for façades, campuses and roadside media.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Outdoor LED Videowall" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="led">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="8" width="40" height="26" rx="2"/><path d="M4 21h40M17.3 8v26M30.6 8v26M18 42h12M24 34v8"/></svg></span>
-            <h3>Transparent LED Videowall</h3>
-            <p>See-through LED screens for glass façades and storefronts that keep daylight and visibility.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Transparent LED Videowall" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="led">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="8" width="40" height="26" rx="2"/><path d="M4 21h40M17.3 8v26M30.6 8v26M18 42h12M24 34v8"/></svg></span>
-            <h3>Creative LED Displays</h3>
-            <p>Curved, cylinder, ribbon and custom-shaped LED displays for experience zones and stages.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Creative LED Displays" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="led">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="8" width="40" height="26" rx="2"/><path d="M4 21h40M17.3 8v26M30.6 8v26M18 42h12M24 34v8"/></svg></span>
-            <h3>LED Standees</h3>
-            <p>Plug-and-play LED standee displays for showrooms, malls, events and entrances.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="LED Standees" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="led">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="8" width="40" height="26" rx="2"/><path d="M4 21h40M17.3 8v26M30.6 8v26M18 42h12M24 34v8"/></svg></span>
-            <h3>Videowall on Vehicles</h3>
-            <p>Vehicle-mounted LED screens for mobile campaigns, roadshows and on-ground activations.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Videowall on Vehicles" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="digital" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="12" y="4" width="24" height="34" rx="2"/><path d="M18 12h12M18 18h12M18 24h7M16 44l8-6 8 6"/></svg></span>
-            <h3>Digital Standees</h3>
-            <p>Floor-standing digital standee displays with remote content updates for retail and offices.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Digital Standees" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="digital" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="12" y="4" width="24" height="34" rx="2"/><path d="M18 12h12M18 18h12M18 24h7M16 44l8-6 8 6"/></svg></span>
-            <h3>Digital Menu Boards</h3>
-            <p>Bright digital menu boards for QSRs, cafés and food courts, updated from one dashboard.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Digital Menu Boards" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="digital" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="12" y="4" width="24" height="34" rx="2"/><path d="M18 12h12M18 18h12M18 24h7M16 44l8-6 8 6"/></svg></span>
-            <h3>Touch Screen Kiosk</h3>
-            <p>Interactive touch screen kiosks for self-service, wayfinding, check-in and catalogues.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Touch Screen Kiosk" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="digital" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="12" y="4" width="24" height="34" rx="2"/><path d="M18 12h12M18 18h12M18 24h7M16 44l8-6 8 6"/></svg></span>
-            <h3>Interactive Flat Panels</h3>
-            <p>Interactive flat panel displays for classrooms, training rooms and collaborative meetings.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Interactive Flat Panels" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="digital" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="12" y="4" width="24" height="34" rx="2"/><path d="M18 12h12M18 18h12M18 24h7M16 44l8-6 8 6"/></svg></span>
-            <h3>Signox Digital Signage CMS</h3>
-            <p>Signox CMS to schedule, manage and monitor content across every screen you run.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Signox Digital Signage CMS" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="digital" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="12" y="4" width="24" height="34" rx="2"/><path d="M18 12h12M18 18h12M18 24h7M16 44l8-6 8 6"/></svg></span>
-            <h3>Cloud Content Management</h3>
-            <p>Cloud CMS for multi-location signage networks with roles, playlists and proof of play.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Cloud Content Management" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="av" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18h8l10-8v28l-10-8H6z"/><path d="M31 17a9 9 0 0 1 0 14M36 12a16 16 0 0 1 0 24"/></svg></span>
-            <h3>Boardroom AV Solutions</h3>
-            <p>Integrated boardroom AV: displays, conferencing, audio and room control, designed and installed.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Boardroom AV Solutions" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="av" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18h8l10-8v28l-10-8H6z"/><path d="M31 17a9 9 0 0 1 0 14M36 12a16 16 0 0 1 0 24"/></svg></span>
-            <h3>Auditorium AV</h3>
-            <p>Auditorium AV systems with LED walls, projection, sound reinforcement and stage control.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Auditorium AV" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="av" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18h8l10-8v28l-10-8H6z"/><path d="M31 17a9 9 0 0 1 0 14M36 12a16 16 0 0 1 0 24"/></svg></span>
-            <h3>Experience Centres</h3>
-            <p>Immersive AV for experience centres and brand galleries, from concept to commissioning.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Experience Centres" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="av" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18h8l10-8v28l-10-8H6z"/><path d="M31 17a9 9 0 0 1 0 14M36 12a16 16 0 0 1 0 24"/></svg></span>
-            <h3>Control Rooms</h3>
-            <p>Control room video walls, controllers and operator consoles for 24×7 operations.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Control Rooms" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="av" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18h8l10-8v28l-10-8H6z"/><path d="M31 17a9 9 0 0 1 0 14M36 12a16 16 0 0 1 0 24"/></svg></span>
-            <h3>Professional Sound Systems</h3>
-            <p>Professional PA and sound systems for venues, campuses, retail and public spaces.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Professional Sound Systems" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="av" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18h8l10-8v28l-10-8H6z"/><path d="M31 17a9 9 0 0 1 0 14M36 12a16 16 0 0 1 0 24"/></svg></span>
-            <h3>AV Consultation, Installation &amp; Commissioning</h3>
-            <p>AV consultants and integrators: design, installation, commissioning and support.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="AV Consultation, Installation &amp; Commissioning" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="static" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 40 20 8h4l12 32M13 28h18"/><path d="M24 8h4l12 32" opacity=".5"/></svg></span>
-            <h3>3D Signages</h3>
-            <p>Premium 3D and illuminated sign boards: acrylic, metal and LED letters made to spec.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="3D Signages" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="static" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 40 20 8h4l12 32M13 28h18"/><path d="M24 8h4l12 32" opacity=".5"/></svg></span>
-            <h3>Modular Signages</h3>
-            <p>Modular signage systems for wayfinding, directories and campus-wide consistency.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Modular Signages" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="static" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 40 20 8h4l12 32M13 28h18"/><path d="M24 8h4l12 32" opacity=".5"/></svg></span>
-            <h3>Vinyl &amp; Surface Branding</h3>
-            <p>Vinyl wall, floor and pillar branding with printing and installation across Bangalore.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Vinyl &amp; Surface Branding" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="static" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 40 20 8h4l12 32M13 28h18"/><path d="M24 8h4l12 32" opacity=".5"/></svg></span>
-            <h3>Fabric Signages &amp; Displays</h3>
-            <p>Backlit fabric box signage and fabric banner printing with clean, tension-fit finishes.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Fabric Signages &amp; Displays" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="static" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 40 20 8h4l12 32M13 28h18"/><path d="M24 8h4l12 32" opacity=".5"/></svg></span>
-            <h3>Promotional Displays</h3>
-            <p>Promotional and advertising display screens for retail launches and point of sale.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Promotional Displays" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="static" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 40 20 8h4l12 32M13 28h18"/><path d="M24 8h4l12 32" opacity=".5"/></svg></span>
-            <h3>LED Promotional Displays</h3>
-            <p>LED advertising screens, scrolling displays and rooftop signage for maximum visibility.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="LED Promotional Displays" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="rail" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="10" y="4" width="28" height="32" rx="6"/><path d="M10 20h28M18 44l4-8M30 44l-4-8"/><circle cx="17" cy="28" r="2"/><circle cx="31" cy="28" r="2"/></svg></span>
-            <h3>Station Advertising</h3>
-            <p>Railway station advertising across concourses, entries and high-footfall zones.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Station Advertising" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="rail" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="10" y="4" width="28" height="32" rx="6"/><path d="M10 20h28M18 44l4-8M30 44l-4-8"/><circle cx="17" cy="28" r="2"/><circle cx="31" cy="28" r="2"/></svg></span>
-            <h3>Train Branding</h3>
-            <p>Full and partial train branding for regional and statewide campaign reach.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Train Branding" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="rail" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="10" y="4" width="28" height="32" rx="6"/><path d="M10 20h28M18 44l4-8M30 44l-4-8"/><circle cx="17" cy="28" r="2"/><circle cx="31" cy="28" r="2"/></svg></span>
-            <h3>Platform Displays</h3>
-            <p>Platform display advertising on railway digital screens where commuters wait.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Platform Displays" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="rail" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="10" y="4" width="28" height="32" rx="6"/><path d="M10 20h28M18 44l4-8M30 44l-4-8"/><circle cx="17" cy="28" r="2"/><circle cx="31" cy="28" r="2"/></svg></span>
-            <h3>DDIS - Digital Display with Information System</h3>
-            <p>DDIS screens that pair train information with your brand message at stations.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="DDIS - Digital Display with Information System" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="rail" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="10" y="4" width="28" height="32" rx="6"/><path d="M10 20h28M18 44l4-8M30 44l-4-8"/><circle cx="17" cy="28" r="2"/><circle cx="31" cy="28" r="2"/></svg></span>
-            <h3>Billboards</h3>
-            <p>Digital and static billboard advertising at prime locations across Bengaluru.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Billboards" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="creative" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
-            <h3>3D Design for Studio</h3>
-            <p>3D visualisation and photorealistic rendering for products, spaces and pitches.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="3D Design for Studio" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="creative" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
-            <h3>360 Degree Virtual Tour</h3>
-            <p>Interactive 360° virtual tours and walkthroughs for real estate, campuses and venues.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="360 Degree Virtual Tour" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="creative" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
-            <h3>Corporate Videos</h3>
-            <p>Corporate video production, from script and shoot to edit, for brands and teams.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Corporate Videos" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="creative" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
-            <h3>Interior Design</h3>
-            <p>Corporate and commercial office interior design, planned around how your team works.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Interior Design" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="creative" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
-            <h3>Architecture &amp; 3D Design</h3>
-            <p>Commercial architecture and 3D architectural visualisation services in Bangalore.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Architecture &amp; 3D Design" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="creative" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
-            <h3>Exhibition Stall Fabrication</h3>
-            <p>Custom exhibition stall design and fabrication, built and installed on schedule.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Exhibition Stall Fabrication" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="tech" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M14 34a9 9 0 1 1 2.2-17.7A12 12 0 0 1 39 20a7 7 0 0 1-1 14z"/><path d="M24 24v14M18 32l6 6 6-6"/></svg></span>
-            <h3>Content Management System CMS</h3>
-            <p>Digital signage CMS software to run content on any screen, from one to thousands.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Content Management System CMS" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="tech" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M14 34a9 9 0 1 1 2.2-17.7A12 12 0 0 1 39 20a7 7 0 0 1-1 14z"/><path d="M24 24v14M18 32l6 6 6-6"/></svg></span>
-            <h3>Visitor Management System</h3>
-            <p>Digital visitor management with pre-registration, badges and a real-time visitor log.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Visitor Management System" data-placement="services">Get quote</button>
-          </article>
-          <article class="card" data-cat="tech" hidden>
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M14 34a9 9 0 1 1 2.2-17.7A12 12 0 0 1 39 20a7 7 0 0 1-1 14z"/><path d="M24 24v14M18 32l6 6 6-6"/></svg></span>
-            <h3>Emergency Notification System</h3>
-            <p>Emergency alert and notification system that pushes messages to every screen instantly.</p>
-            <span class="meta">Free site survey · Quote in 24 hours</span>
-            <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Emergency Notification System" data-placement="services">Get quote</button>
-          </article>
+      <article class="card" data-cat="led">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fled-videowall-card.webp&amp;w=640&amp;q=75" alt="LED videowall installation" loading="lazy" decoding="async">
+        <h3>LED Videowall</h3>
+        <p>High-performance LED videowalls for retail spaces, corporate environments, control rooms, exhibitions, sports arenas and more. Delivered with precision, reliability and end-to-end support.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="LED Videowall" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="led">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Fimages%2Fled-videowall%2Foverview-hd%2Fproducts%2Fled-videowall%2Fcurved-flexible-led-card.webp&amp;w=640&amp;q=75" alt="Curved and flexible LED videowall display" loading="lazy" decoding="async">
+        <h3>Customised LED Displays</h3>
+        <ul class="card-items">
+          <li>Fine-pitch LED Videowalls</li>
+          <li>COB LED Videowalls</li>
+          <li>Curved &amp; Flexible LED</li>
+          <li>LED Floor Displays</li>
+          <li>Control Room LED</li>
+          <li>Stadium LED</li>
+          <li>Rental &amp; Event LED</li>
+          <li>LED Posters</li>
+          <li>Portable LED Displays</li>
+        </ul>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="LED Videowall" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="digital">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Fimages%2Fsolutions%2Fdigital-signages-card.webp&amp;w=640&amp;q=75" alt="Digital signage displays" loading="lazy" decoding="async">
+        <h3>Digital Signages</h3>
+        <p>Modern digital signage solutions for retail stores, malls, restaurants, corporate offices and public spaces. Engage your audience with dynamic content, interactive experiences and cloud-based management.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Digital Signages" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="av">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fav-systems%2Fav-systems-card.webp&amp;w=640&amp;q=75" alt="Integrated audiovisual systems" loading="lazy" decoding="async">
+        <h3>AV Systems</h3>
+        <p>Signomart delivers end-to-end Audio Visual (AV) system integration solutions that transform communication spaces into intelligent, connected and immersive environments for modern workplaces, educational institutions, hospitality venues and more.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="AV Systems" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="static">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Fimages%2Fsolutions%2Fstatic-signages-card.webp&amp;w=640&amp;q=75" alt="Static and architectural signage" loading="lazy" decoding="async">
+        <h3>Static Signages</h3>
+        <p>Signomart delivers comprehensive signage, architectural branding, and promotional display solutions designed to enhance brand visibility, improve navigation, and transform commercial environments.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Static Signages" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="technologies">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Fimages%2Fsolutions%2Fsignox-cms-devices.jpg&amp;w=640&amp;q=75" alt="Signage CMS technology devices" loading="lazy" decoding="async">
+        <h3>Technologies</h3>
+        <p>Manage screens across locations, welcome visitors and connect self-service kiosks to the tools your team already uses.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Technologies" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="creative">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Ftextures%2Fsolution-creative-studio.webp&amp;w=640&amp;q=75" alt="Creative studio and visual design" loading="lazy" decoding="async">
+        <h3>Creative Studio</h3>
+        <p>Show customers around a space, bring a product to life in 3D or tell your company story on a wall of screens.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Creative Studio" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="space">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Ftextures%2Fsolution-space-design.webp&amp;w=640&amp;q=75" alt="Space design and interior architecture" loading="lazy" decoding="async">
+        <h3>Space Design</h3>
+        <p>Plan an office, showroom or exhibition stand around the way people enter, move, meet and interact with your displays.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Space Design" data-placement="services">Request a quote</button>
+      </article>
+      <article class="card" data-cat="railway">
+        <img class="card-image" src="https://signomart.com/_next/image?url=%2Ftextures%2Fsolution-railway-advertising.webp&amp;w=640&amp;q=75" alt="Railway advertising and transit displays" loading="lazy" decoding="async">
+        <h3>Railway Advertising</h3>
+        <p>Plan a campaign along a passenger’s journey, from the station approach to the platform and the train itself.</p>
+        <button class="btn btn-dark btn-sm btn-block js-quote" type="button" data-service="Railway Advertising" data-placement="services">Request a quote</button>
+      </article>
     </div>
     <div class="svc-foot">
-      <span>Not sure which product fits?</span>
-      <a class="btn btn-line btn-sm js-wa" href="#" data-placement="services"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>Talk to an expert</a>
+      <span>Talk to a specialist</span>
+      <button class="btn btn-line btn-sm js-quote" type="button" data-placement="services" data-service="Not sure">Discuss a project</button>
     </div>
   </div>
 </section>
@@ -910,18 +746,18 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
 <section class="industries" id="industries" aria-labelledby="ind-h">
   <div class="wrap ind-grid">
     <div class="sticky-head">
-      <p class="kicker">Industries</p>
-      <h2 id="ind-h" data-anim>Solutions for every space.</h2>
-      <p class="lead" data-anim>Typical deployments by sector. Choose one to start a quote with the right product pre-selected.</p>
+      <p class="kicker">Industries We Serve</p>
+      <h2 id="ind-h" data-anim>Solutions for Every Space</h2>
+      <a class="btn btn-line btn-sm" href="https://signomart.com/solutions/led-videowall/applications">All applications</a>
     </div>
     <ul class="ind-list">
-      <li><button class="ind-row js-quote" type="button" data-service="Indoor LED Videowall" data-placement="industries"><span><span class="t">Retail &amp; malls</span><span class="s">Indoor LED walls, transparent LED, digital standees, menu boards</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-      <li><button class="ind-row js-quote" type="button" data-service="Boardroom AV Solutions" data-placement="industries"><span><span class="t">Corporate &amp; offices</span><span class="s">Boardroom AV, lobby video walls, visitor management, interior design</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-      <li><button class="ind-row js-quote" type="button" data-service="Indoor LED Videowall" data-placement="industries"><span><span class="t">Airports</span><span class="s">Large-format LED, wayfinding signage, digital information displays</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-      <li><button class="ind-row js-quote" type="button" data-service="Station Advertising" data-placement="industries"><span><span class="t">Railways</span><span class="s">Station and platform media, DDIS screens, train branding</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-      <li><button class="ind-row js-quote" type="button" data-service="Exhibition Stall Fabrication" data-placement="industries"><span><span class="t">Events &amp; exhibitions</span><span class="s">Stage LED walls, creative LED, exhibition stall fabrication</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-      <li><button class="ind-row js-quote" type="button" data-service="Outdoor LED Videowall" data-placement="industries"><span><span class="t">Public spaces</span><span class="s">Outdoor LED, billboards, emergency notification systems</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-      <li><button class="ind-row js-quote" type="button" data-service="Interactive Flat Panels" data-placement="industries"><span><span class="t">Education &amp; campuses</span><span class="s">Interactive flat panels, auditorium AV, campus signage</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/led-videowall/indoor-led-videowalls"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2Fapplications%2Fretail.jpg&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Retail &amp; Malls</span><span class="s">Explore Indoor LED Videowalls</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/led-videowall/fine-pitch-led-videowalls"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2Fapplications%2Fcorporate.jpg&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Corporate &amp; Offices</span><span class="s">Explore Fine-Pitch LED Videowalls</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/digital-signages"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2Fapplications%2Fairports.jpg&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Airports</span><span class="s">Explore LCD Videowalls</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/railway-advertising"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2F3d-showroom%2Frailway-advertising%2Fstation-ad.webp&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Railways</span><span class="s">Explore Station Advertising</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/led-videowall/rental-event-led"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2Fapplications%2Fled-videowall%2Fexhibitions-events-1.webp&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Events &amp; Exhibitions</span><span class="s">Explore Rental &amp; Event LED</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/led-videowall/outdoor-led-videowalls"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2Fapplications%2Fled-videowall%2Foutdoor-advertising-1.webp&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Public Spaces</span><span class="s">Explore Outdoor LED Videowalls</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ind-row" href="https://signomart.com/solutions/digital-signages"><img class="thumb" src="https://signomart.com/_next/image?url=%2Fimages%2Fapplications%2Feducation.jpg&amp;w=256&amp;q=75" alt="" loading="lazy" decoding="async"><span><span class="t">Education &amp; Campuses</span><span class="s">Explore Interactive Flat Panels</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
     </ul>
   </div>
 </section>
@@ -931,45 +767,48 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">Projects</p>
-        <h2 id="work-h" data-anim>Real work, real installs</h2>
+        <p class="kicker">Our Projects</p>
+        <h2 id="work-h" data-anim>Real-World Impact</h2>
+        <p class="lead" data-anim>LED installations delivered by Signomart – from retail interiors and façades to stages and control rooms.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Filter projects">
         <button class="tab" role="tab" type="button" aria-selected="true" data-wfilter="all">All</button>
-        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="retail">Retail</button>
-        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="corporate">Corporate</button>
-        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="railways">Railways</button>
-        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="events">Events</button>
-        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="education">Education</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="standard">Standard LED Displays</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="specialty">Specialty LED Displays</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="professional">Professional Applications</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-wfilter="videowall">LED Videowall</button>
       </div>
     </div>
     <div class="work-grid">
-      <article class="work-item" data-cat="retail">
-        <button class="poster" type="button" data-video="" data-title="Indoor LED Videowall" aria-label="Play video: Indoor LED Videowall"><span class="scene sc-a" data-parallax-inner="0.08"><i></i><i></i><i></i></span><span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play · 0:30</span></button>
-        <div class="work-meta"><span><b>Indoor LED Videowall</b><small>Retail store · Bengaluru</small></span><button class="text-btn js-quote" type="button" data-service="Indoor LED Videowall" data-placement="our_work">Get a quote like this</button></div>
+      <article class="work-item" data-cat="standard">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/indoor-led-videowalls" aria-label="Explore project: Indoor LED Videowalls"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Findoor-led-videowalls-4.webp&amp;w=640&amp;q=75" alt="Indoor LED Videowalls" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>STANDARD LED DISPLAYS</small><b>Indoor LED Videowalls</b></span></div>
       </article>
-      <article class="work-item" data-cat="corporate">
-        <button class="poster" type="button" data-video="" data-title="Boardroom AV Solutions" aria-label="Play video: Boardroom AV Solutions"><span class="scene sc-b" data-parallax-inner="0.08"><i></i><i></i><i></i></span><span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play · 0:24</span></button>
-        <div class="work-meta"><span><b>Boardroom AV Solutions</b><small>Corporate office · Bengaluru</small></span><button class="text-btn js-quote" type="button" data-service="Boardroom AV Solutions" data-placement="our_work">Get a quote like this</button></div>
+      <article class="work-item" data-cat="specialty">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/curved-flexible-led" aria-label="Explore project: Curved &amp; Flexible LED"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Fcurved-flexible-led-1.webp&amp;w=640&amp;q=75" alt="Curved &amp; Flexible LED" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>SPECIALTY LED DISPLAYS</small><b>Curved &amp; Flexible LED</b></span></div>
       </article>
-      <article class="work-item" data-cat="railways">
-        <button class="poster" type="button" data-video="" data-title="Platform Displays" aria-label="Play video: Platform Displays"><span class="scene sc-c" data-parallax-inner="0.08"><i></i><i></i><i></i></span><span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play · 0:30</span></button>
-        <div class="work-meta"><span><b>Platform Displays</b><small>Railway station · Bengaluru</small></span><button class="text-btn js-quote" type="button" data-service="Platform Displays" data-placement="our_work">Get a quote like this</button></div>
+      <article class="work-item" data-cat="standard">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/outdoor-led-videowalls" aria-label="Explore project: Outdoor LED Videowalls"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Foutdoor-led-videowalls-1.webp&amp;w=3840&amp;q=75" alt="Outdoor LED Videowalls" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>STANDARD LED DISPLAYS</small><b>Outdoor LED Videowalls</b></span></div>
       </article>
-      <article class="work-item" data-cat="events">
-        <button class="poster" type="button" data-video="" data-title="Creative LED Displays" aria-label="Play video: Creative LED Displays"><span class="scene sc-d" data-parallax-inner="0.08"><i></i><i></i><i></i></span><span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play · 0:28</span></button>
-        <div class="work-meta"><span><b>Creative LED Displays</b><small>Event stage · Bengaluru</small></span><button class="text-btn js-quote" type="button" data-service="Creative LED Displays" data-placement="our_work">Get a quote like this</button></div>
+      <article class="work-item" data-cat="professional">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/rental-event-led" aria-label="Explore project: Rental &amp; Event LED"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Frental-event-led-2.webp&amp;w=3840&amp;q=75" alt="Rental &amp; Event LED" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>PROFESSIONAL APPLICATIONS</small><b>Rental &amp; Event LED</b></span></div>
       </article>
-      <article class="work-item" data-cat="education">
-        <button class="poster" type="button" data-video="" data-title="Interactive Flat Panels" aria-label="Play video: Interactive Flat Panels"><span class="scene sc-e" data-parallax-inner="0.08"><i></i><i></i><i></i></span><span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play · 0:20</span></button>
-        <div class="work-meta"><span><b>Interactive Flat Panels</b><small>Campus classroom · Bengaluru</small></span><button class="text-btn js-quote" type="button" data-service="Interactive Flat Panels" data-placement="our_work">Get a quote like this</button></div>
+      <article class="work-item" data-cat="videowall">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/transparent-led" aria-label="Explore project: Transparent LED Displays"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Ftransparent-led-1.webp&amp;w=3840&amp;q=75" alt="Transparent LED Displays" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>LED VIDEOWALL</small><b>Transparent LED Displays</b></span></div>
       </article>
-      <article class="work-item" data-cat="retail">
-        <button class="poster" type="button" data-video="" data-title="Outdoor LED Videowall" aria-label="Play video: Outdoor LED Videowall"><span class="scene sc-f" data-parallax-inner="0.08"><i></i><i></i><i></i></span><span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play · 0:30</span></button>
-        <div class="work-meta"><span><b>Outdoor LED Videowall</b><small>Storefront façade · Bengaluru</small></span><button class="text-btn js-quote" type="button" data-service="Outdoor LED Videowall" data-placement="our_work">Get a quote like this</button></div>
+      <article class="work-item" data-cat="specialty">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/led-media-facades" aria-label="Explore project: LED Media Façades"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Fled-media-facades-1.webp&amp;w=3840&amp;q=75" alt="LED Media Façades" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>SPECIALTY LED DISPLAYS</small><b>LED Media Façades</b></span></div>
+      </article>
+      <article class="work-item" data-cat="standard">
+        <a class="poster" href="https://signomart.com/solutions/led-videowall/fine-pitch-led-videowalls" aria-label="Explore project: Fine-Pitch LED Videowalls"><img src="https://signomart.com/_next/image?url=%2Fimages%2Fproducts%2Fled-videowall%2Fportfolio%2Ffine-pitch-led-videowalls-1.webp&amp;w=3840&amp;q=75" alt="Fine-Pitch LED Videowalls" loading="lazy" decoding="async"></a>
+        <div class="work-meta"><span><small>STANDARD LED DISPLAYS</small><b>Fine-Pitch LED Videowalls</b></span></div>
       </article>
     </div>
-    <p class="fine">Project tiles are placeholders until clips are added. Tap a tile to play its video.</p>
   </div>
 </section>
 
@@ -983,7 +822,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       <div class="actions">
         <button class="btn btn-primary js-quote" type="button" data-placement="how_it_works" data-service="Not sure">Book a free site survey <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <p class="fine">Free in Bengaluru · no obligation</p>
+      <p class="fine">Free site survey, anywhere in India.</p>
     </div>
     <ol class="steps" id="steps">
       <li class="step"><span class="day">Day 0</span><h3>Share your requirement</h3><p>WhatsApp, call or the form. Drawings and artwork are optional.</p></li>
@@ -1002,17 +841,20 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
     <div class="sec-head">
       <div>
         <p class="kicker">Reviews</p>
-        <h2 id="rev-h" data-anim>What clients say</h2>
+        <h2 id="rev-h" data-anim>What people are saying</h2>
       </div>
       <div class="rev-nav" id="revNav" hidden>
+        <a class="btn btn-line btn-sm" href="https://arhamled.com/" target="_blank" rel="noopener">See all ArhamLED reviews</a>
         <button class="icon-btn" type="button" id="revPrev" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="icon-btn" type="button" id="revNext" aria-label="Next reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
     <div class="rev-track" id="revTrack"></div>
     <div class="rev-empty" id="revEmpty">
-      <p>Read verified reviews from Signomart clients on Google.</p>
-      <a class="btn btn-line btn-sm" href="https://www.google.com/maps/search/?api=1&query=Signomart+J+P+Nagar+Bengaluru" target="_blank" rel="noopener">Open Google reviews <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rev-rating">
+        <p>Read customer testimonials published by ArhamLED.</p>
+      </div>
+      <a class="btn btn-line btn-sm" href="https://arhamled.com/" target="_blank" rel="noopener">View ArhamLED reviews <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -1026,7 +868,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       <p class="lead">Ask us anything about screens, specifications or budgets. We reply fast.</p>
       <div class="actions">
         <a class="btn btn-line btn-sm js-wa" href="#" data-placement="faq"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>Ask on WhatsApp</a>
-        <a class="btn btn-line btn-sm js-call" href="tel:+919980734567" data-placement="faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+91 99807 34567</a>
+        <a class="btn btn-line btn-sm js-call" href="tel:+919945845678" data-placement="faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+91 99458 45678</a>
       </div>
     </div>
     <div class="acc">
@@ -1070,9 +912,9 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       <h2 id="close-h" data-anim>Ready to plan your display project?</h2>
       <p class="lead" data-anim>Transparent, itemised pricing, reliable hardware and a team that installs and supports what it sells.</p>
       <dl class="contact">
-        <div><dt>Call</dt><dd><a class="js-call" href="tel:+919980734567" data-placement="closing">+91 99807 34567</a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a class="js-wa" href="#" data-placement="closing">+91 99807 34567</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:displays@arhamworld.in">displays@arhamworld.in</a></dd></div>
+        <div><dt>Call</dt><dd><a class="js-call" href="tel:+919945845678" data-placement="closing">+91 99458 45678</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="js-wa" href="#" data-placement="closing">+91 99458 45678</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@signomart.com">hello@signomart.com</a></dd></div>
         <div><dt>Hours</dt><dd>Mon–Sat, 9:30 am – 7:00 pm</dd></div>
         <div class="full"><dt>Corporate office</dt><dd>1354, 33rd Main, 9th Cross Rd, 1st Phase, J. P. Nagar, Bengaluru 560078 · <a href="https://www.google.com/maps/search/?api=1&query=1354+33rd+Main+9th+Cross+JP+Nagar+1st+Phase+Bengaluru+560078" target="_blank" rel="noopener">Open in Maps</a></dd></div>
       </dl>
@@ -1089,12 +931,12 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
             <div class="field"><label for="closing-name">Full name</label><input id="closing-name" name="name" autocomplete="name" placeholder="Your name"><span class="err">Please enter your name.</span></div>
             <div class="field"><label for="closing-email">Work email</label><input id="closing-email" name="email" type="email" autocomplete="email" placeholder="name@company.com"><span class="err">Enter a valid email.</span></div>
             <div class="field"><label for="closing-company">Company name</label><input id="closing-company" name="company" autocomplete="organization" placeholder="Your company"><span class="err">Please enter your company.</span></div>
-            <div class="field"><label for="closing-service">Service needed</label><select id="closing-service" name="service"><option value="" disabled selected>Select a service</option><optgroup label="LED Videowall"><option>Indoor LED Videowall</option><option>Outdoor LED Videowall</option><option>Transparent LED Videowall</option><option>Creative LED Displays</option><option>LED Standees</option><option>Videowall on Vehicles</option></optgroup><optgroup label="Digital Signage"><option>Digital Standees</option><option>Digital Menu Boards</option><option>Touch Screen Kiosk</option><option>Interactive Flat Panels</option><option>Signox Digital Signage CMS</option><option>Cloud Content Management</option></optgroup><optgroup label="AV Systems"><option>Boardroom AV Solutions</option><option>Auditorium AV</option><option>Experience Centres</option><option>Control Rooms</option><option>Professional Sound Systems</option><option>AV Consultation, Installation &amp; Commissioning</option></optgroup><optgroup label="Static Signage"><option>3D Signages</option><option>Modular Signages</option><option>Vinyl &amp; Surface Branding</option><option>Fabric Signages &amp; Displays</option><option>Promotional Displays</option><option>LED Promotional Displays</option></optgroup><optgroup label="Railway &amp; Outdoor Ads"><option>Station Advertising</option><option>Train Branding</option><option>Platform Displays</option><option>DDIS - Digital Display with Information System</option><option>Billboards</option></optgroup><optgroup label="Creative &amp; Space"><option>3D Design for Studio</option><option>360 Degree Virtual Tour</option><option>Corporate Videos</option><option>Interior Design</option><option>Architecture &amp; 3D Design</option><option>Exhibition Stall Fabrication</option></optgroup><optgroup label="Technologies"><option>Content Management System CMS</option><option>Visitor Management System</option><option>Emergency Notification System</option></optgroup><option>Not sure</option></select><span class="err">Choose a service.</span></div>
+            <div class="field"><label for="closing-service">Service needed</label><select id="closing-service" name="service"><option value="" disabled selected>Select a service</option><option>LED Videowall</option><option>Digital Signages</option><option>AV Systems</option><option>Static Signages</option><option>Technologies</option><option>Creative Studio</option><option>Space Design</option><option>Railway Advertising</option><option>Not sure</option></select><span class="err">Choose a service.</span></div>
             <div class="field full"><label for="closing-phone">Phone / WhatsApp</label><div class="phone-wrap"><span>+91</span><input id="closing-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number"></div><span class="err">Enter a valid 10-digit mobile number.</span></div>
           </div>
           <div class="q-gap"></div>
           <p class="form-error" data-for="1" role="alert"></p>
-          <button class="btn btn-dark btn-block js-send" type="submit">Send OTP</button>
+          <button class="btn btn-dark btn-block js-send" type="submit">Get Quote</button>
           <p class="q-note">We will text a one-time code to verify this number.</p>
         </div>
 
@@ -1156,8 +998,10 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
 </footer>
 
 <a class="wa-float js-wa" href="#" data-placement="floating" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg></a>
+<a class="call-float js-call" href="tel:+919945845678" data-placement="floating" aria-label="Call Signomart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="backtop-float" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <nav class="mobile-bar" aria-label="Quick actions">
-  <a class="btn btn-line js-call" href="tel:+919980734567" data-placement="sticky_bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="btn btn-line js-call" href="tel:+919945845678" data-placement="sticky_bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
   <a class="btn btn-line js-wa" href="#" data-placement="sticky_bar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>Chat</a>
   <button class="btn btn-primary js-quote" type="button" data-placement="sticky_bar">Get quote</button>
 </nav>
@@ -1202,8 +1046,8 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
 
   /* ---------- Config: edit these ---------- */
   var CONFIG = {
-    phone: '+919980734567',
-    whatsapp: '919980734567',
+    phone: '+919945845678',
+    whatsapp: '919945845678',
     waMessage: 'Hello Signomart, I would like a quote for a display / signage project.',
     // Set these to your backend endpoints. When empty the form runs in demo mode.
     partialLeadEndpoint: '',   // POST step-1 details (partial lead)
@@ -1340,7 +1184,6 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       var f = form.elements, out = {};
       ['name', 'email', 'company', 'service', 'phone', 'gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'page_url', 'product', 'device'].forEach(function (k) { out[k] = (f[k].value || '').trim(); });
       out.phone = '+91' + out.phone;
-      out.whatsapp_optin = f.wa_optin ? f.wa_optin.checked : false;
       out.placement = placement;
       return out;
     }
@@ -1520,7 +1363,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
 
 
   /* ---------- Human check: slide-to-fit puzzle, maths fallback ----------
-     Runs after the visitor clicks Send OTP. Resolves with a proof object
+     Runs after the visitor clicks Get Quote. Resolves with a proof object
      (send it to your backend with the lead) or null if the visitor cancels.
      This filters out simple bots; for strong protection also verify on the
      server, e.g. with Cloudflare Turnstile or reCAPTCHA. */
@@ -1677,7 +1520,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       $$('[data-filter]').forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
       var n = 0;
       $$('#cards .card').forEach(function (c) {
-        c.hidden = c.dataset.cat !== tab.dataset.filter;
+        c.hidden = tab.dataset.filter !== 'all' && c.dataset.cat !== tab.dataset.filter;
         if (!c.hidden) { c.classList.remove('in'); c.style.setProperty('--d', (n++ * 0.05) + 's'); }
       });
       requestAnimationFrame(function () { requestAnimationFrame(function () { $$('#cards .card:not([hidden])').forEach(function (c) { c.classList.add('in'); }); }); });
@@ -1692,7 +1535,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
       $$('.work-item').forEach(function (w) { w.hidden = !(f === 'all' || w.dataset.cat.split(' ').indexOf(f) > -1); w.classList.add('in'); });
     });
   });
-  $$('.poster').forEach(function (p) {
+  $$('button.poster[data-video]').forEach(function (p) {
     p.addEventListener('click', function () {
       track('video_play', { placement: 'our_work', video: p.dataset.title });
       var src = p.dataset.video;
@@ -1705,10 +1548,13 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
   });
 
   /* ---------- Reviews ----------
-     Paste verified Google reviews here. While the list is empty the section
-     shows a link to the Google listing instead of placeholder cards. */
+     The fallback links to the original source when JavaScript is unavailable. */
   var REVIEWS = [
-    // { name: 'Client name', meta: 'Company · Project', text: 'Review text from Google', stars: 5 }
+    { name: 'Rajesh Tcc', meta: 'ArhamLED customer', text: 'Professional approach. Commitments are clear in writing. People and Process are in place. Had a good experience.' },
+    { name: 'Bharath Jagadish', meta: 'ArhamLED customer', text: 'Good experience, the team explained process very well and installation of LED.' },
+    { name: 'Prashanth C', meta: 'ArhamLED customer', text: 'Good customer service, good range of products available.' },
+    { name: 'Avinash S.S', meta: 'ArhamLED customer', text: 'Overall service and customer support is good.' },
+    { name: 'VAISAKH JV', meta: 'ArhamLED customer', text: 'Nice work.... timing..... good co operation.... useful' }
   ];
   (function reviews() {
     var trackEl = $('#revTrack');
@@ -1716,7 +1562,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
     $('#revEmpty').hidden = true;
     $('#revNav').hidden = false;
     trackEl.innerHTML = REVIEWS.map(function (r) {
-      return '<article class="rev"><div class="stars" aria-label="' + (r.stars || 5) + ' stars">' + '★★★★★'.slice(0, r.stars || 5) + '</div>' +
+      return '<article class="rev">' + (r.stars ? '<div class="stars" aria-label="' + r.stars + ' stars">' + '★★★★★'.slice(0, r.stars) + '</div>' : '') +
         '<p>' + esc(r.text) + '</p><button type="button" class="text-btn more">Read more</button>' +
         '<footer><b>' + esc(r.name) + '</b><small>' + esc(r.meta || '') + '</small></footer></article>';
     }).join('');
@@ -1772,7 +1618,7 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
   }
 
   /* ---------- One rAF scroll loop: progress, header, parallax, process line, nav ---------- */
-  var header = $('.site-header'), bar = $('#progress'), wa = $('.wa-float'), hero = $('#hero');
+  var header = $('.site-header'), bar = $('#progress'), wa = $('.wa-float'), call = $('.call-float'), backtop = $('.backtop-float'), hero = $('#hero');
   var parallax = $$('[data-parallax]'), inner = $$('[data-parallax-inner]');
   var steps = $$('#steps .step'), stepsEl = $('#steps'), fill = $('#stepsFill');
   var navLinks = $$('.nav a'), sections = navLinks.map(function (a) { return $(a.getAttribute('href')); });
@@ -1790,7 +1636,10 @@ body.thanks .header-cta{margin-left:auto}body.thanks .header-cta .btn-primary,bo
     if (y < lastY - 4 || y < 400) header.classList.remove('hide');
     lastY = y;
 
-    wa.classList.toggle('show', y > hero.offsetHeight * 0.6);
+    var showFloating = y > hero.offsetHeight * 0.6;
+    wa.classList.toggle('show', showFloating);
+    call.classList.toggle('show', showFloating);
+    backtop.classList.toggle('show', showFloating);
 
     if (!reduceMotion) {
       if (!isMobile()) parallax.forEach(function (el) {
